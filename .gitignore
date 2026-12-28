@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.exe
+*.rar
+*.zip
+data/backups/
+*.json_*.json

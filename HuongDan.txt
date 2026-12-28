@@ -1,0 +1,76 @@
+========================================================================
+       HƯỚNG DẪN CÀI ĐẶT VÀ SỬ DỤNG ỨNG DỤNG QUẢN LÝ TÀI CHÍNH
+========================================================================
+
+I. GIỚI THIỆU
+-------------
+Ứng dụng "Financial Manager" giúp quản lý thu chi cá nhân, tích hợp:
+- Quản lý giao dịch (Thêm, Sửa, Xóa, Tìm kiếm).
+- Phân quyền người dùng (Admin/User).
+- Tự động cập nhật tỷ giá USD/VND từ Internet.
+- Lưu trữ dữ liệu an toàn bằng file JSON.
+
+II. CÁCH 1: CHẠY FILE THỰC THI (.EXE) - KHÔNG CẦN CÀI PYTHON
+------------------------------------------------------------
+Đây là cách nhanh nhất để sử dụng ứng dụng trên Windows.
+
+1. Mở thư mục "Financial_Manager_App".
+2. Kiểm tra xem thư mục "data" có nằm cùng cấp với file "main.exe" không.
+   (Bắt buộc phải có thư mục "data" thì ứng dụng mới chạy được).
+3. Nhấn đúp chuột vào file "main.exe" để khởi động.
+4. Đăng ký tài khoản mới để bắt đầu sử dụng.
+   * Lưu ý: Tài khoản đầu tiên đăng ký sẽ là QUẢN TRỊ VIÊN (Admin).
+
+III. CÁCH 2: CHẠY TỪ MÃ NGUỒN (SOURCE CODE)
+------------------------------------------------------------
+Yêu cầu: Máy tính đã cài đặt Python (phiên bản 3.10 trở lên).
+
+BƯỚC 1: CÀI ĐẶT THƯ VIỆN CẦN THIẾT
+Ứng dụng cần thư viện `requests` để lấy tỷ giá. Các thư viện khác (tkinter, json, os) đã có sẵn.
+Hãy chọn 1 trong 3 cách sau tùy theo phần mềm bạn đang dùng:
+
+   * Cách A: Dùng Visual Studio Code (Khuyên dùng)
+     1. Mở thư mục dự án trong VS Code.
+     2. Nhấn tổ hợp phím [Ctrl + `] (phím dấu huyền cạnh số 1) để mở Terminal.
+     3. Nhập lệnh sau và nhấn Enter:
+        pip install requests
+     4. sau tải xong bạn nhập py main.py
+   * Cách B: Dùng Command Prompt (CMD) trên Windows
+     1. Nhấn phím Windows, gõ "cmd" và nhấn Enter.
+     2. Nhập lệnh sau và nhấn Enter:
+        pip install requests
+
+   * Cách C: Dùng Spyder (Anaconda)
+     1. Mở phần mềm Spyder.
+     2. Nhìn vào cửa sổ Console (thường ở góc dưới bên phải).
+     3. Nhập lệnh sau (có dấu chấm than ở đầu) và nhấn Enter:
+        pip install requests
+     4. Sau khi tải xong bạn bấm run(F5) chạy file main.py 
+
+BƯỚC 2: CHẠY ỨNG DỤNG
+Sau khi cài đặt xong thư viện, bạn chạy file chính bằng lệnh:
+   python main.py
+
+------------------------------------------------------------
+IV. HƯỚNG DẪN SỬ DỤNG CƠ BẢN
+------------------------------------------------------------
+1. Đăng ký/Đăng nhập:
+   - Nhập tên đăng nhập và mật khẩu.
+   - Hệ thống tự động nhận diện quyền Admin (người đầu tiên) hoặc User.
+
+2. Chức năng chính:
+   - Thêm giao dịch: Nhập thông tin vào các ô trống -> Nhấn "THÊM MỚI".
+   - Sửa giao dịch: Click vào dòng cần sửa trên bảng -> Sửa thông tin -> Nhấn "LƯU SỬA".
+   - Xóa giao dịch: Chọn dòng cần xóa -> Nhấn "XÓA MỤC CHỌN" (Chỉ Admin mới thấy nút này).
+   - Tìm kiếm: Nhập từ khóa (ngày, nội dung, số tiền) -> Nhấn "Tìm".
+
+3. Tỷ giá & Tổng kết:
+   - Ứng dụng tự động lấy tỷ giá mỗi khi mở và cập nhật định kỳ mỗi 1 giờ.
+   - Số dư VND sẽ được quy đổi tương đối sang USD ở góc dưới màn hình.
+
+------------------------------------------------------
+THÔNG TIN ỨNG DỤNG
+- Ngôn ngữ: Python
+- Giao diện: Tkinter
+- Cơ sở dữ liệu: JSON
+- API Tỷ giá: open.er-api.com
