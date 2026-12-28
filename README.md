@@ -1,20 +1,10 @@
-# Financial Manager — Ứng Dụng Quản Lý Tài Chính Cá Nhân
+# Financial Manager — Ứng Dụng Quản Lý Tài Chính Cá Nhân (Python)
 
-Đồ án học phần **Lập trình Python** — Khoa Công nghệ Thông tin, Trường Đại học Công Thương TP.HCM (HUIT).
+Đồ án học phần **Lập trình Python (Nhóm 3)** — HUIT.
 
-## Thành viên thực hiện (Nhóm 3)
-- **Dương Thành Phát** (2001240353) — Nhóm trưởng (Thiết kế GUI Dashboard, style/theme, hiển thị tổng thu/chi, đóng gói `.exe`)
-- **Cao Tấn Phát** (2001240352)
-
-## Tính năng chính
-- Quản lý giao dịch thu/chi (Thêm, Sửa, Xóa, Tìm kiếm, Lọc).
-- Đăng ký / Đăng nhập & phân quyền người dùng (Admin / User).
-- Tự động cập nhật tỷ giá **USD / VND** thời gian thực qua API.
-- Lưu trữ dữ liệu dạng **JSON** kèm cơ chế tự động sao lưu (`backups`).
-
-## Hướng dẫn chạy
-```bash
-pip install -r requirements.txt
-python main.py
-```
-*(Tài khoản đăng ký đầu tiên sẽ được cấp quyền Admin.)*
+## Nâng cấp v2 (Chuẩn kỹ sư & Ràng buộc chặt)
+- **Tinh gọn:** hợp nhất logic kiểm tra ngày/năm nhuận/tiền thành `validate_transaction(...)` dùng chung, bỏ `print` debug.
+- **Bảo mật & phân quyền:** băm mật khẩu SHA-256 (tương thích ngược tài khoản cũ), ràng buộc username/mật khẩu ≥ 6 ký tự, chặn `user` thường sửa giao dịch.
+- **Cảnh báo thông minh:** xác nhận khi số dư bị âm, giao dịch `>= 50M VND`, giao dịch trùng, ngày tương lai xa; thanh cảnh báo ngân sách đổi màu tự động.
+- **Hiệu năng & màu sắc:** tải tỷ giá USD/VND trong daemon thread, giới hạn 15 bản backup mới nhất, bộ lọc `Tất cả / Thu / Chi`, bảng màu Slate Dark + Emerald/Rose/Indigo/Amber.
+- **Tự kiểm thử:** `python financial_manager.py --test` (`PYTHON_SELF_CHECK_OK`).
